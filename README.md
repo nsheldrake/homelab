@@ -4,7 +4,7 @@
 
 This project is a personal home lab designed to develop practical skills in infrastructure management, virtualization, Linux system administration, networking, containerization, and self-hosted services.
 
-The environment is built around a dedicated Proxmox VE server that hosts multiple virtual machines and containers, providing services for network-wide DNS filtering, smart home automation, remote access, and game server hosting.
+The environment is built around a dedicated Proxmox VE server that hosts multiple virtual machines and containers, providing services for network-wide DNS filtering, smart home automation, remote access, game server hosting, password management, and photo and video management.
 
 The home lab serves as an ongoing learning environment for experimenting with technologies commonly used in enterprise environments.
 
@@ -18,6 +18,9 @@ The home lab serves as an ongoing learning environment for experimenting with te
 ![Pi-hole](https://img.shields.io/badge/Pi--hole-96060C?style=for-the-badge&logo=pihole&logoColor=white)
 ![Home Assistant](https://img.shields.io/badge/Home_Assistant-18BCF2?style=for-the-badge&logo=homeassistant&logoColor=white)
 ![YAML](https://img.shields.io/badge/YAML-CB171E?style=for-the-badge&logo=yaml&logoColor=white)
+![Vaultwarden](https://img.shields.io/badge/Vaultwarden-175DDC?style=for-the-badge&logo=vaultwarden&logoColor=white)
+![Immich](https://img.shields.io/badge/Immich-4250AF?style=for-the-badge&logo=immich&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 
 ## Hardware
 
@@ -55,7 +58,7 @@ The environment consists of Linux virtual machines, lightweight LXC containers, 
 |---|---|---|---|
 | Pi-hole | LXC Container | DNS filtering and ad blocking | Operational |
 | Home Assistant | Virtual Machine | Smart home automation and monitoring | Operational |
-| Ubuntu Server | Virtual Machine | General-purpose application hosting | Deployed |
+| Ubuntu Server | Virtual Machine / Docker | General-purpose application hosting, Vaultwarden, and Immich | Operational |
 | Minecraft Server | Ubuntu VM / Docker | Dedicated modded game server | Operational |
 
 ## Self-Hosted Services
@@ -88,7 +91,7 @@ The environment consists of Linux virtual machines, lightweight LXC containers, 
 - Integrated smart lighting, weather, calendar, and Spotify services.
 - Developed a customized dashboard using YAML configurations.
 - Integrated Proxmox infrastructure monitoring, including CPU, memory, storage, and service availability.
-- Repurposed a Samsung tablet as a dedicated kiosk-mode control and monitoring dashboard.
+- Repurposed an old Samsung tablet as a dedicated kiosk-mode control and monitoring dashboard.
 
 ### Minecraft Server
 
@@ -97,6 +100,24 @@ The environment consists of Linux virtual machines, lightweight LXC containers, 
 - Implemented persistent storage for server data and configuration files.
 - Managed server resources, modifications, logs, and lifecycle operations.
 - Troubleshot container deployment and server configuration issues.
+
+### Vaultwarden
+
+- Deployed a self-hosted password management service using Docker Compose within an Ubuntu virtual machine.
+- Configured persistent storage for encrypted password vault data.
+- Configured application settings using environment variables.
+- Integrated password management across desktop browsers and mobile devices using Bitwarden clients.
+- Troubleshot authentication and client connectivity issues.
+
+### Immich
+
+- Deployed a self-hosted photo and video management platform using Docker Compose within an Ubuntu virtual machine.
+- Configured a multi-container application environment with PostgreSQL, caching, and machine learning services.
+- Provisioned a dedicated HDD-backed virtual disk for photo and video storage.
+- Configured an ext4 filesystem and persistent disk mounting using Linux filesystem configuration.
+- Separated database storage on the SSD from media storage on the HDD.
+- Configured container restart policies for automatic service startup.
+- Troubleshot storage integrity checks, persistent storage configuration, and container startup issues.
 
 ## Networking and Security
 
@@ -110,20 +131,22 @@ Networking and security configurations include:
 - Encrypted remote access through Tailscale.
 - Workload isolation using virtual machines and containers.
 - Repurposed networking hardware for server connectivity.
+- Self-hosted encrypted password management through Vaultwarden.
 
 ## Technical Skills Demonstrated
 
 | Category | Skills |
 |---|---|
 | Virtualization | Proxmox VE, KVM, LXC |
-| System Administration | Linux, Ubuntu Server, SSH, CLI |
-| Containerization | Docker, Docker Compose, persistent volumes |
+| System Administration | Linux, Ubuntu Server, SSH, CLI, filesystem configuration |
+| Containerization | Docker, Docker Compose, persistent volumes, multi-container applications |
 | Networking | IPv4, DNS, DHCP, static addressing, network bridges |
-| Security | Encrypted remote access, CGNAT, workload isolation |
-| Infrastructure Management | Resource allocation, service deployment, storage management |
+| Security | Encrypted remote access, CGNAT, workload isolation, password management |
+| Infrastructure Management | Resource allocation, service deployment, storage management, virtual disk provisioning |
+| Database Management | PostgreSQL deployment, persistent database storage |
 | Monitoring | CPU, memory, storage, service availability |
-| Configuration Management | YAML, Linux configuration files |
-| Troubleshooting | Log analysis, connectivity testing, deployment debugging |
+| Configuration Management | YAML, Linux configuration files, environment variables |
+| Troubleshooting | Log analysis, connectivity testing, deployment debugging, storage integrity checks |
 
 ## Troubleshooting and Lessons Learned
 
@@ -135,15 +158,18 @@ Throughout the development of this environment, I have gained hands-on experienc
 - Container deployment and application configuration.
 - Storage and hardware configuration.
 - Cross-device dashboard compatibility.
+- Password manager authentication and client connectivity.
+- Persistent disk mounting and application storage integrity checks.
+- Container restart loops and application startup failures.
 
-See [Troubleshooting and Lessons Learned](docs/troubleshooting.md)
+See [Troubleshooting](docs/troubleshooting.md)
 for detailed documentation.
 
 ## Future Improvements
 
-- [ ] Deploy Vaultwarden for self-hosted password management.
+- [x] Deploy Vaultwarden for self-hosted password management.
 - [ ] Deploy Jellyfin for centralized media hosting.
-- [ ] Deploy Immich for photo and video management.
+- [x] Deploy Immich for photo and video management.
 - [ ] Configure OPNsense for advanced network management.
 - [ ] Implement centralized infrastructure monitoring.
 - [ ] Configure automated virtual machine and application backups.
