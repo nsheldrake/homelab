@@ -136,6 +136,9 @@ Throughout the development of this environment, I have gained hands-on experienc
 - Storage and hardware configuration.
 - Cross-device dashboard compatibility.
 
+See [Troubleshooting and Lessons Learned](docs/troubleshooting.md)
+for detailed documentation.
+
 ## Future Improvements
 
 - [ ] Deploy Vaultwarden for self-hosted password management.
